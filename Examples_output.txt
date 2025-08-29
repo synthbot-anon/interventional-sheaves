@@ -1,0 +1,52 @@
+⚠ [588/626] Replayed Interventional.Sites.DoSheafification
+warning: Interventional/Sites/DoSheafification.lean:37:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [686/705] Replayed Interventional.DensityAdjunction
+warning: Interventional/DensityAdjunction.lean:448:16: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵C̵a̵t̵e̵g̵o̵r̵y̵.̵a̵s̵s̵o̵c̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [687/705] Replayed Interventional.Sites.SievesAndAmbiguity
+warning: Interventional/Sites/SievesAndAmbiguity.lean:38:30: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/Sites/SievesAndAmbiguity.lean:69:8: unused variable `y`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [688/705] Replayed Interventional.Sites.AmbiguityWitness
+warning: Interventional/Sites/AmbiguityWitness.lean:80:5: unused variable `A`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/Sites/AmbiguityWitness.lean:163:53: Try `simp at hval` instead of `simpa using hval`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [702/705] Replayed Interventional.CandidateInstances
+warning: Interventional/CandidateInstances.lean:57:7: unused variable `N`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/CandidateInstances.lean:91:7: unused variable `N`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [703/705] Replayed Examples.SmokeTests
+info: Examples/SmokeTests.lean:34:2: adStructure : ADStructure 𝓦 V D
+info: Examples/SmokeTests.lean:35:2: reverse_mode_unique V D : ∀ (Γ : ADStructure.Γ D), ADStructure.admissible Γ → Γ = ADStructure.Γ_rev
+info: Examples/SmokeTests.lean:53:2: adStructure_eta_eq : ADStructure 𝓦 V D
+info: Examples/SmokeTests.lean:54:2: reverse_mode_unique V D : ∀ (Γ : ADStructure.Γ D), ADStructure.admissible Γ → Γ = ADStructure.Γ_rev
+info: Examples/SmokeTests.lean:71:2: trsStructure : TRSStructure 𝓦 V D
+info: Examples/SmokeTests.lean:72:2: vk_implies_local_confluence V D : TRSStructure.VK D → TRSStructure.locallyConfluent D
+info: Examples/SmokeTests.lean:73:2: termination_and_local_confluence_implies_confluence V
+  D : TRSStructure.terminates D → TRSStructure.locallyConfluent D → TRSStructure.confluent D
+info: Examples/SmokeTests.lean:81:2: descent_equiv V D N : CoverDescentStructure.identifiableFromPieces N ↔ CoverDescentStructure.effectiveDescentOnCover N
+info: Examples/SmokeTests.lean:82:2: obs_colimit_over_cech V D N : CoverDescentStructure.obs_cech_colimit N
+info: Examples/SmokeTests.lean:86:2: SCMAssumptions.master_factorization V
+  D : (S : SCMAssumptions V D) →
+  (B : Type v) →
+    [inst : Limits.HasCoend (H V S.N_SCM.F)] → (Limits.coend (H V S.N_SCM.F) ⟶ B) ≃ (S.N_SCM.F ⟶ (Vcotensor 𝓦 V).obj B)
+info: Examples/SmokeTests.lean:87:2: SCMAssumptions.unit_at_SCM V
+  D : (S : SCMAssumptions V D) →
+  [inst : Limits.HasCoend (H V S.N_SCM.F)] → S.N_SCM.F ⟶ (Vcotensor 𝓦 V).obj (Limits.coend (H V S.N_SCM.F))
+Build completed successfully (705 jobs).

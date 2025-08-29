@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+
+% --- Macros ---
+\newcommand{\W}{\mathcal W}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Lan}{\mathrm{Lan}}
+\newcommand{\Nat}{\mathrm{Nat}}
+\newcommand{\ISh}{\mathsf{ISh}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\xto}[1]{\xrightarrow{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\begin{center}
+{\Large\bf Nerve--Realization for Interventional Sites}\\[4pt]
+{\small (Compact corrected statement and proofs)}
+\end{center}
+
+\vspace{0.5em}
+
+\noindent\textbf{Standing setting.}
+Let $\W$ be a small symmetric monoidal category of typed, open, finite DAGs; monos $u:U\hookrightarrow W$ are subdiagram inclusions and $\sqcup$ is disjoint union.
+Fix a \emph{valuation} functor $V:\W\to\Set$ (boundary data; its concrete form depends on the application), and write $\widehat{\W}:=\Set^{\W^{op}}$ with Yoneda $y:\W\to\widehat{\W}$.
+A \emph{cut} is a mono $i:U\hookrightarrow W$ that is vertex-full; for $c\in V(U)$, let $W[i\mapsto c]$ be $W$ with $U$ clamped to $c$ (parents of $U$ cut, constants inserted).
+
+\begin{definition}[Interventional sheaves]
+\label{def:ISh}
+An \emph{interventional sheaf} is a pair $(F,\partial)$ where $F\in\widehat{\W}$ and $\partial:F\Rightarrow V$ is natural, such that:
+
+\smallskip
+\noindent\emph{(I1)} $F(W\sqcup W')\cong F(W)\times F(W')$ naturally (and $\partial$ respects products).
+
+\smallskip
+\noindent\emph{(I2$^\sharp$)} (\emph{Interventional Beck--Chevalley})
+For every cut $i:U\hookrightarrow W$ and $c\in V(U)$, 
+\[
+F\big(W[i\mapsto c]\big)\ \cong\ \{\,x\in F(W)\mid \partial_U(F(i)(x))=c\,\}.
+\tag{$\clubsuit^\sharp$}
+\]
+Let $\ISh(\W)$ be the full subcategory of such pairs.
+\end{definition}
+
+\begin{theorem}[Density adjunction]
+\label{thm:density-adjunction}
+For $V:\W\to\Set$, the left Kan extension along Yoneda
+\[
+(\Lan_{y}V)(F)\ \cong\ \int^{W\in\W} F(W)\times V(W)
+\]
+exists, and there is a natural adjunction
+\[
+\Lan_{y}V\ \dashv\ V^{\!*}:\ \Set\to\widehat{\W},\qquad (V^{\!*}B)(W)=\Set\!\big(V(W),B\big),
+\]
+i.e.
+\[
+\Set\!\big((\Lan_{y}V)(F),\,B\big)\ \cong\ \Nat\!\big(F,\,V^{\!*}B\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Co/end calculus in $\Set$ gives
+\[
+\Set\!\left(\int^{W}F(W)\times V(W),\,B\right)
+\cong \int_{W}\Set\!\big(F(W),\,\Set(V(W),B)\big)
+\cong \Nat\!\big(F,\,V^{\!*}B\big),
+\]
+naturally in $F,B$; the last step is Yoneda. 
+\end{proof}
+
+\medskip
+\noindent\textbf{Three nerves into $\ISh(\W)$.}
+We define $(N_D,\partial^D)$ for $D\in\{\mathrm{SCM},\mathrm{TRS},\mathrm{AD}\}$ and verify Definition~\ref{def:ISh}.
+
+\smallskip
+\emph{(A) Deterministic acyclic SCMs.}
+Fix a global DAG $\Omega$ and, per node $v$, a type $X_v$, noise set $E_v$, and structural map 
+$f_v:\big(\prod_{p\in Pa(v)}|X_p|\big)\!\times\! E_v\to |X_v|$.
+For $W\hookrightarrow\Omega$, let $N_{\mathrm{SCM}}(M)(W)$ be triples $(x_W,e_W,b_W)$ solving the node equations on $W$ with boundary parents supplied by $b_W$.
+Let $\partial^{\mathrm{SCM}}_W$ be the boundary valuation (outputs from $x_W$, inputs from $b_W$).
+Then (I1) is product decomposition across disjoint vertices, and (I2$^\sharp$) is the usual $do$-clamping bijection.
+
+\smallskip
+\emph{(B) Term-rewriting systems.}
+For a typed signature $\Sigma$ and rules $R$, let $N_{\mathrm{TRS}}(R)(W)$ be isomorphism classes of embeddings $m:W\hookrightarrow t$ into ambient terms $t$; $\partial^{\mathrm{TRS}}_W$ reads off the boundary interface (evaluate to $V(W)$ or keep it syntactic).
+(I1) is immediate; (I2$^\sharp$) is context replacement: clamping $U$ to a constant $c$ corresponds exactly to restricting to the fiber where the boundary of $U$ is $c$.
+
+\smallskip
+\emph{(C) Differentiable programs (reverse-mode AD).}
+A program $P$ over $\Omega$ wires smooth primitives; for $W$, let $N_{\mathrm{AD}}(P)(W)$ be the \emph{jets} $(x_W,J_W)$ (primal boundary values and Jacobian of the local map $[ W]$). 
+Let $\partial^{\mathrm{AD}}_W(x_W,J_W)=x_W$ (primal boundary).
+(I1) holds by product of jets. For (I2$^\sharp$): if $i:U\hookrightarrow W$ and $c\in V(U)$, clamping $U$ to $c$ forces the $U$-blocks of $J_W$ to be $0$ by the chain rule; thus
+\[
+N_{\mathrm{AD}}(P)\big(W[i\mapsto c]\big)\ \cong\ \{(x_W,J_W)\in N_{\mathrm{AD}}(P)(W)\mid \partial^{\mathrm{AD}}_U(\mathrm{res}_i)=c\ \text{and $U$-blocks of }J_W=0\}.
+\]
+(Equivalently: this is the fiber over $(c,0)$ if one refines $V$ to include boundary tangent data.)
+\qed
+
+\begin{theorem}[Nerves land in $\ISh(\W)$]
+\label{thm:nerves-in-ISh}
+With the boundary exposures above, $(N_{\mathrm{SCM}},\partial^{\mathrm{SCM}})$, $(N_{\mathrm{TRS}},\partial^{\mathrm{TRS}})$, and $(N_{\mathrm{AD}},\partial^{\mathrm{AD}})$ are objects of $\ISh(\W)$.
+\end{theorem}
+
+\begin{proof}
+(I1) and (I2$^\sharp$) were verified case by case.
+\end{proof}
+
+\begin{theorem}[Master factorization (representability)]
+\label{thm:master-factorization}
+For each $D\in\{\mathrm{SCM},\mathrm{TRS},\mathrm{AD}\}$ and $B\in\Set$,
+\[
+\Set\!\big((\Lan_{y}V)\,N_D,\ B\big)\ \cong\ \Nat\!\big(N_D,\ V^{\!*}B\big),
+\]
+naturally in $B$. Thus $(\Lan_{y}V)N_D$ \emph{represents} the functor $B\mapsto \Nat(N_D,V^{\!*}B)$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:density-adjunction} with $F=N_D$.
+\end{proof}
+
+\begin{corollary}[Semantic instances]
+\label{cor:instances}
+\ \\
+(a) (\emph{SCM}) In the deterministic case, with $B(W)=\prod_{q\in P_{\mathrm{out}}(W)}|X_{\tau(q)}|$, the right-hand side identifies with evaluation of structural equations; $(\Lan_{y}V)N_{\mathrm{SCM}}$ represents the observational semantics.\\
+(b) (\emph{TRS}) If $R$ is terminating and confluent, with $B(W)=\mathrm{NF}(W)$ (normal forms), $(\Lan_{y}V)N_{\mathrm{TRS}}$ represents ``plug then normalize''.\\
+(c) (\emph{AD}) With $B(W)=\mathrm{Jet}([ W])$, $(\Lan_{y}V)N_{\mathrm{AD}}$ represents jet semantics; the \emph{unit}
+\[
+\eta_{N_{\mathrm{AD}}}:N_{\mathrm{AD}}\Longrightarrow V^{\!*}\big((\Lan_{y}V)N_{\mathrm{AD}}\big)
+\]
+computes reverse-mode (cotangent pullback) by the chain rule.
+\end{corollary}
+
+\begin{proposition}[Descent $\Rightarrow$ determination by pieces]
+\label{prop:descent}
+Let $(F,\partial)\in\ISh(\W)$ and $\{i_j:U_j\hookrightarrow W\}_{j\in J}$ be a finite cover on which $F$ has effective descent, i.e.
+\[
+F(W)\ \longrightarrow\ \prod_j F(U_j)\ \rightrightarrows\ \prod_{j,k}F(U_j\cap U_k)
+\]
+is an equalizer in $\Set$.
+Then for every $B\in\Set$, the restriction
+\[
+\Nat(F,V^{\!*}B)\ \longrightarrow\ \prod_j \Nat(F|_{U_j},V^{\!*}B|_{U_j})
+\]
+is injective. Equivalently, $(\Lan_{y}V)F\to B$ is determined by its components on the $U_j$.
+\end{proposition}
+
+\begin{proof}
+$V^{\!*}$ preserves limits (right adjoint). Apply it to the equalizer above and use that natural transformations are determined on a jointly epic family.
+\end{proof}
+
+\begin{proposition}[Failure of IB--C $\Rightarrow$ global ambiguity]
+\label{prop:ambiguity}
+Suppose $(F,\partial)\in\widehat{\W}$ fails \emph{(I2$^\sharp$)} at $(i:U\hookrightarrow W,\ c\in V(U))$.
+Then there exist $B=\{0,1\}$ and distinct $\phi\neq\psi:(\Lan_{y}V)F\to B$ such that their transposes 
+$V^{\!*}\phi, V^{\!*}\psi: F\Rightarrow V^{\!*}B$ agree on $U$ and on $W[i\mapsto c]$ but disagree on $W$.
+\end{proposition}
+
+\begin{proof}
+(Representative surjective-failure case; the injective case is dual.)
+Choose $x\in F(W)$ with $\partial_UF(i)(x)=c$ not in the image of $F(W[i\mapsto c])\xto{F(j)}F(W)$.
+Let $\mathcal S$ be the sieve of monos $u:Z\to W$ for which $F(u)(x)$ \emph{does} lie in the image of the corresponding map from $F(Z[i|_Z\mapsto c|_Z])$.
+Define natural $\alpha,\beta:F\Rightarrow V^{\!*}B$ by
+\[
+\alpha_Z\equiv 0,\qquad
+\beta_Z(z)=
+\begin{cases}
+1,&\exists\,u:Z\to W\ \text{with }F(u)(x)=z\ \text{and }u\notin\mathcal S,\\
+0,&\text{otherwise.}
+\end{cases}
+\]
+Sieve closure ensures naturality; by construction $\alpha,\beta$ agree on $U$ and $W[i\mapsto c]$, but $\beta_W(x)=1\neq 0=\alpha_W(x)$.
+Transpose via Theorem~\ref{thm:density-adjunction}.
+\end{proof}
+
+\begin{remark}[On $V$ for AD]
+For AD, one may refine $V$ to include boundary tangent data so that (I2$^\sharp$) is literally a fiber over $(c,0)$; the proofs above remain unchanged.
+\end{remark}
+
+\end{document}

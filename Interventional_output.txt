@@ -1,0 +1,34 @@
+⚠ [588/675] Replayed Interventional.Sites.DoSheafification
+warning: Interventional/Sites/DoSheafification.lean:37:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [684/701] Replayed Interventional.DensityAdjunction
+warning: Interventional/DensityAdjunction.lean:448:16: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵C̵a̵t̵e̵g̵o̵r̵y̵.̵a̵s̵s̵o̵c̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [689/701] Replayed Interventional.Sites.SievesAndAmbiguity
+warning: Interventional/Sites/SievesAndAmbiguity.lean:38:30: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/Sites/SievesAndAmbiguity.lean:69:8: unused variable `y`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [692/701] Replayed Interventional.Sites.AmbiguityWitness
+warning: Interventional/Sites/AmbiguityWitness.lean:80:5: unused variable `A`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/Sites/AmbiguityWitness.lean:163:53: Try `simp at hval` instead of `simpa using hval`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [698/701] Replayed Interventional.CandidateInstances
+warning: Interventional/CandidateInstances.lean:57:7: unused variable `N`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Interventional/CandidateInstances.lean:91:7: unused variable `N`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (701 jobs).

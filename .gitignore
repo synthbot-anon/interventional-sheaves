@@ -1,0 +1,31 @@
+# Lake build artifacts
+/.lake/
+/build/
+
+# Lean compilation artifacts  
+*.olean
+*.ilean
+*.c
+*.json
+*.trace
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor artifacts
+*.swp
+*.swo
+*~
+.vscode/settings.json
+
+# Temporary files
+*.tmp
+*.temp
+**/output.txt
+**/build_output.txt
+**/problems.txt
+**/working_api_examples.lean
+
+# Logs
+*.log
